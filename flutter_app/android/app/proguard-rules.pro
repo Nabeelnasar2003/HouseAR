@@ -1,0 +1,5 @@
+-dontwarn com.google.ar.sceneform.**
+-dontwarn com.google.ar.core.**
+-dontwarn com.google.devtools.build.android.desugar.runtime.ThrowableExtension
+-keep class com.google.ar.sceneform.** { *; }
+-keep class com.google.ar.core.** { *; }
