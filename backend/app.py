@@ -144,15 +144,23 @@ def generate():
 @app.route("/house.glb", methods=["GET"])
 def serve_glb():
     glb_path = os.path.join(OUTPUT_DIR, "house.glb")
+
     if not os.path.exists(glb_path):
         return jsonify({"error": "No model generated yet"}), 404
-    return send_file(
+
+    response = send_file(
         glb_path,
-        mimetype="model/gltf-binary",
-        as_attachment=False,
-        download_name="house.glb"
+        mimetype="application/octet-stream",
+        as_attachment=False
     )
+
+    response.headers["Content-Type"] = "model/gltf-binary"
+    response.headers["Access-Control-Allow-Origin"] = "*"
+    response.headers["Cache-Control"] = "no-cache"
+    response.headers["Content-Disposition"] = "inline; filename=house.glb"
+
+    return response
 
 
 if __name__ == "__main__":
-    app.run(host="0.0.0.0", port=5000, debug=True)
+    app.run(host="0.0.0.0", port=5000, debug=False)

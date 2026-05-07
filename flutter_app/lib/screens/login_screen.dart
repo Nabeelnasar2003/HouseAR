@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'dart:convert';
 import '../models/app_constants.dart';
 import '../widgets/common_widgets.dart';
 import 'register_screen.dart';
@@ -40,10 +41,43 @@ class _LoginScreenState extends State<LoginScreen> with TickerProviderStateMixin
   Future<void> _login() async {
     if (!_formKey.currentState!.validate()) return;
     setState(() => _isLoading = true);
-    await Future.delayed(const Duration(milliseconds: 1200));
+    await Future.delayed(const Duration(milliseconds: 1000));
+    
     final prefs = await SharedPreferences.getInstance();
+    final String usersJson = prefs.getString('users_db') ?? '{}';
+    final Map<String, dynamic> usersMap = jsonDecode(usersJson);
+    
+    final email = _emailCtrl.text.trim();
+    final pass = _passCtrl.text;
+
+    if (!usersMap.containsKey(email)) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+          content: const Text('No account found with this email.'),
+          backgroundColor: AppColors.accent,
+          behavior: SnackBarBehavior.floating,
+        ));
+      }
+      setState(() => _isLoading = false);
+      return;
+    }
+
+    if (usersMap[email]['pass'] != pass) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+          content: const Text('Incorrect password. Please try again.'),
+          backgroundColor: AppColors.accent,
+          behavior: SnackBarBehavior.floating,
+        ));
+      }
+      setState(() => _isLoading = false);
+      return;
+    }
+
     await prefs.setBool('is_logged_in', true);
-    await prefs.setString('user_email', _emailCtrl.text);
+    await prefs.setString('user_email', email);
+    await prefs.setString('user_name', usersMap[email]['name'] ?? 'Architect');
+    
     if (mounted) {
       Navigator.pushReplacement(
         context,
@@ -93,17 +127,17 @@ class _LoginScreenState extends State<LoginScreen> with TickerProviderStateMixin
                           Text('Sign in to continue designing',
                               style: TextStyle(fontSize: 14, color: AppColors.textSecondary)),
                           const SizedBox(height: 28),
-                          GlowTextField(hint: 'Email address', icon: Icons.email_outlined,
+                          GlowTextField(hint: 'Email address *', icon: Icons.email_outlined,
                               controller: _emailCtrl, keyboardType: TextInputType.emailAddress,
                               validator: (v) {
-                                if (v == null || v.isEmpty) return 'Required';
+                                if (v == null || v.trim().isEmpty) return 'Required';
                                 if (!v.contains('@')) return 'Invalid email';
                                 return null;
                               }),
                           const SizedBox(height: 16),
-                          GlowTextField(hint: 'Password', icon: Icons.lock_outline,
+                          GlowTextField(hint: 'Password *', icon: Icons.lock_outline,
                               controller: _passCtrl, obscure: true,
-                              validator: (v) => (v == null || v.length < 6) ? 'Min 6 characters' : null),
+                              validator: (v) => (v == null || v.trim().length < 6) ? 'Min 6 characters' : null),
                           const SizedBox(height: 24),
                           PrimaryButton(label: 'Sign In', icon: Icons.arrow_forward_rounded,
                               isLoading: _isLoading, onTap: _isLoading ? null : _login),

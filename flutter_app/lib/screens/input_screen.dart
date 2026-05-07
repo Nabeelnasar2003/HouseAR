@@ -15,12 +15,12 @@ class InputScreen extends StatefulWidget {
 
 class _InputScreenState extends State<InputScreen> {
   int _floors = 1, _bedrooms = 3, _bathrooms = 2;
-  String _style = 'Modern', _budget = 'Medium (\$200k–\$400k)', _roofType = 'Hip';
+  String _style = 'Modern', _budget = 'Medium (₹20L–₹40L)', _roofType = 'Hip';
   bool _hasGarage = false, _hasGarden = true;
   List<String> _specials = [];
 
   final _styles   = ['Modern','Traditional','Contemporary','Colonial','Mediterranean','Minimalist','Biophilic','Industrial'];
-  final _budgets  = ['Budget (\$100k–\$200k)','Medium (\$200k–\$400k)','Premium (\$400k–\$800k)','Luxury (\$800k+)'];
+  final _budgets  = ['Budget (₹10L–₹20L)','Medium (₹20L–₹40L)','Premium (₹40L–₹80L)','Luxury (₹80L+)'];
   final _roofTypes= ['Flat','Gable','Hip','Mansard','Shed'];
   final _specialOpts = ['Home Office','Home Theater','Gym','Library','Wine Cellar','Studio','Pool Room','Rooftop Terrace'];
 

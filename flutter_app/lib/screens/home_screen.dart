@@ -4,6 +4,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../models/app_constants.dart';
 import '../widgets/common_widgets.dart';
 import 'plot_scan_screen.dart';
+import 'plan_input_screen.dart';
 import 'login_screen.dart';
 
 class HomeScreen extends StatefulWidget {
@@ -61,7 +62,7 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
                       _buildStartCard(),
                       const SizedBox(height: 28),
                       const SectionHeader(title: 'Features',
-                          subtitle: 'What House AI can do'),
+                          subtitle: 'What PlanovA can do'),
                       const SizedBox(height: 16),
                       _buildFeatureGrid(),
                       const SizedBox(height: 32),
@@ -192,50 +193,108 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
   }
 
   Widget _buildStartCard() {
-    return GestureDetector(
-      onTap: () => Navigator.push(
-          context, MaterialPageRoute(builder: (_) => const PlotScanScreen())),
-      child: Container(
-        height: 140,
-        decoration: BoxDecoration(
-          gradient: const LinearGradient(
-            colors: [Color(0xFF4ECDC4), Color(0xFF2BA8A0), Color(0xFF1A6E6A)],
-            begin: Alignment.topLeft, end: Alignment.bottomRight,
-          ),
-          borderRadius: BorderRadius.circular(24),
-          boxShadow: [BoxShadow(color: AppColors.primary.withOpacity(0.4), blurRadius: 24, offset: const Offset(0, 10))],
-        ),
-        child: Stack(
-          children: [
-            Positioned(right: -20, bottom: -20,
-                child: Container(width: 160, height: 160,
-                    decoration: BoxDecoration(shape: BoxShape.circle, color: Colors.black.withOpacity(0.1)))),
-            Padding(
-              padding: const EdgeInsets.all(24),
-              child: Row(
+    return Row(
+      children: [
+        // Scan Plot card
+        Expanded(
+          child: GestureDetector(
+            onTap: () => Navigator.push(
+                context, MaterialPageRoute(builder: (_) => const PlotScanScreen())),
+            child: Container(
+              height: 170,
+              decoration: BoxDecoration(
+                gradient: const LinearGradient(
+                  colors: [Color(0xFF4ECDC4), Color(0xFF2BA8A0), Color(0xFF1A6E6A)],
+                  begin: Alignment.topLeft, end: Alignment.bottomRight,
+                ),
+                borderRadius: BorderRadius.circular(22),
+                boxShadow: [BoxShadow(color: AppColors.primary.withOpacity(0.3), blurRadius: 20, offset: const Offset(0, 8))],
+              ),
+              child: Stack(
                 children: [
-                  Expanded(child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      Text('Scan New Plot',
-                          style: GoogleFonts.syne(fontSize: 22, fontWeight: FontWeight.w800, color: Colors.black)),
-                      const SizedBox(height: 6),
-                      Text('Capture your land, let AI design it',
-                          style: TextStyle(fontSize: 13, color: Colors.black.withOpacity(0.7))),
-                    ],
-                  )),
-                  Container(
-                    width: 52, height: 52,
-                    decoration: BoxDecoration(color: Colors.black.withOpacity(0.2), shape: BoxShape.circle),
-                    child: const Icon(Icons.camera_alt_rounded, color: Colors.white, size: 26),
+                  Positioned(right: -15, bottom: -15,
+                      child: Container(width: 100, height: 100,
+                          decoration: BoxDecoration(shape: BoxShape.circle, color: Colors.black.withOpacity(0.1)))),
+                  Padding(
+                    padding: const EdgeInsets.all(20),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Container(
+                          width: 44, height: 44,
+                          decoration: BoxDecoration(color: Colors.black.withOpacity(0.2), borderRadius: BorderRadius.circular(12)),
+                          child: const Icon(Icons.camera_alt_rounded, color: Colors.white, size: 22),
+                        ),
+                        Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text('Scan Plot',
+                                style: GoogleFonts.syne(fontSize: 17, fontWeight: FontWeight.w800, color: Colors.black)),
+                            const SizedBox(height: 4),
+                            Text('Capture land &\ndesign with AI',
+                                style: TextStyle(fontSize: 11, color: Colors.black.withOpacity(0.7), height: 1.3)),
+                          ],
+                        ),
+                      ],
+                    ),
                   ),
                 ],
               ),
             ),
-          ],
+          ),
         ),
-      ),
+        const SizedBox(width: 14),
+        // Draw Plan card
+        Expanded(
+          child: GestureDetector(
+            onTap: () => Navigator.push(
+                context, MaterialPageRoute(builder: (_) => const PlanInputScreen())),
+            child: Container(
+              height: 170,
+              decoration: BoxDecoration(
+                gradient: const LinearGradient(
+                  colors: [Color(0xFF9B5DE5), Color(0xFF7B3FCC), Color(0xFF5A27A6)],
+                  begin: Alignment.topLeft, end: Alignment.bottomRight,
+                ),
+                borderRadius: BorderRadius.circular(22),
+                boxShadow: [BoxShadow(color: AppColors.purple.withOpacity(0.3), blurRadius: 20, offset: const Offset(0, 8))],
+              ),
+              child: Stack(
+                children: [
+                  Positioned(right: -15, bottom: -15,
+                      child: Container(width: 100, height: 100,
+                          decoration: BoxDecoration(shape: BoxShape.circle, color: Colors.black.withOpacity(0.1)))),
+                  Padding(
+                    padding: const EdgeInsets.all(20),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Container(
+                          width: 44, height: 44,
+                          decoration: BoxDecoration(color: Colors.black.withOpacity(0.2), borderRadius: BorderRadius.circular(12)),
+                          child: const Icon(Icons.draw_outlined, color: Colors.white, size: 22),
+                        ),
+                        Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text('Draw Plan',
+                                style: GoogleFonts.syne(fontSize: 17, fontWeight: FontWeight.w800, color: Colors.white)),
+                            const SizedBox(height: 4),
+                            Text('AI floor plan\nblueprint maker',
+                                style: TextStyle(fontSize: 11, color: Colors.white.withOpacity(0.75), height: 1.3)),
+                          ],
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ],
     );
   }
 

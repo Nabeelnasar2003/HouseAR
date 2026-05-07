@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'dart:convert';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../models/app_constants.dart';
 import '../widgets/common_widgets.dart';
@@ -36,11 +37,39 @@ class _RegisterScreenState extends State<RegisterScreen> {
       return;
     }
     setState(() => _isLoading = true);
-    await Future.delayed(const Duration(milliseconds: 1500));
+    await Future.delayed(const Duration(milliseconds: 1000));
+    
     final prefs = await SharedPreferences.getInstance();
+    final String usersJson = prefs.getString('users_db') ?? '{}';
+    final Map<String, dynamic> usersMap = jsonDecode(usersJson);
+    
+    final email = _emailCtrl.text.trim();
+    
+    // Check if email already registered
+    if (usersMap.containsKey(email)) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+          content: const Text('An account with this email already exists.'),
+          backgroundColor: AppColors.accent,
+          behavior: SnackBarBehavior.floating,
+        ));
+      }
+      setState(() => _isLoading = false);
+      return;
+    }
+
+    // Save new user
+    usersMap[email] = {
+      'name': _nameCtrl.text.trim(),
+      'pass': _passCtrl.text,
+    };
+    await prefs.setString('users_db', jsonEncode(usersMap));
+
+    // Auto login after registration
     await prefs.setBool('is_logged_in', true);
-    await prefs.setString('user_name', _nameCtrl.text);
-    await prefs.setString('user_email', _emailCtrl.text);
+    await prefs.setString('user_name', _nameCtrl.text.trim());
+    await prefs.setString('user_email', email);
+    
     if (mounted) {
       Navigator.pushAndRemoveUntil(
         context,
@@ -82,21 +111,21 @@ class _RegisterScreenState extends State<RegisterScreen> {
                     Text('Start designing your dream home',
                         style: TextStyle(fontSize: 15, color: AppColors.textSecondary)),
                     const SizedBox(height: 36),
-                    GlowTextField(hint: 'Full name', icon: Icons.person_outline,
+                    GlowTextField(hint: 'Full name *', icon: Icons.person_outline,
                         controller: _nameCtrl,
-                        validator: (v) => (v == null || v.isEmpty) ? 'Required' : null),
+                        validator: (v) => (v == null || v.trim().isEmpty) ? 'Required' : null),
                     const SizedBox(height: 16),
-                    GlowTextField(hint: 'Email address', icon: Icons.email_outlined,
+                    GlowTextField(hint: 'Email address *', icon: Icons.email_outlined,
                         controller: _emailCtrl, keyboardType: TextInputType.emailAddress,
                         validator: (v) {
-                          if (v == null || v.isEmpty) return 'Required';
+                          if (v == null || v.trim().isEmpty) return 'Required';
                           if (!v.contains('@')) return 'Invalid email';
                           return null;
                         }),
                     const SizedBox(height: 16),
-                    GlowTextField(hint: 'Password', icon: Icons.lock_outline,
+                    GlowTextField(hint: 'Password *', icon: Icons.lock_outline,
                         controller: _passCtrl, obscure: true,
-                        validator: (v) => (v == null || v.length < 6) ? 'Min 6 characters' : null),
+                        validator: (v) => (v == null || v.trim().length < 6) ? 'Min 6 characters' : null),
                     const SizedBox(height: 20),
                     GestureDetector(
                       onTap: () => setState(() => _agreed = !_agreed),

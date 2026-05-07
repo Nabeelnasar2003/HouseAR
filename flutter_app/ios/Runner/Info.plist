@@ -12,7 +12,7 @@
     <key>CFBundleInfoDictionaryVersion</key>
     <string>6.0</string>
     <key>CFBundleName</key>
-    <string>House AI</string>
+    <string>PlanovA</string>
     <key>CFBundlePackageType</key>
     <string>APPL</string>
     <key>CFBundleShortVersionString</key>
@@ -24,11 +24,11 @@
 
     <!-- Permissions -->
     <key>NSCameraUsageDescription</key>
-    <string>House AI needs camera access to scan your plot and view your house design in AR.</string>
+    <string>PlanovA needs camera access to scan your plot and view your house design in AR.</string>
     <key>NSPhotoLibraryUsageDescription</key>
-    <string>House AI needs photo library access to upload your plot image.</string>
+    <string>PlanovA needs photo library access to upload your plot image.</string>
     <key>NSPhotoLibraryAddUsageDescription</key>
-    <string>House AI can save AR screenshots to your photos.</string>
+    <string>PlanovA can save AR screenshots to your photos.</string>
 
     <!-- ARKit -->
     <key>UIRequiredDeviceCapabilities</key>

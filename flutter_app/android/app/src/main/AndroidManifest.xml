@@ -14,9 +14,12 @@
 
     <!-- ARCore optional metadata -->
     <application
-        android:label="House AI"
+        android:label="PlanovA"
         android:name="${applicationName}"
-        android:icon="@mipmap/ic_launcher">
+        android:icon="@mipmap/ic_launcher"
+        android:usesCleartextTraffic="true">
+
+        
 
         <!-- ARCore: required for ar_flutter_plugin -->
         <meta-data
